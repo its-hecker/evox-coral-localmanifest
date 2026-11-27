@@ -6,7 +6,7 @@
   <project name="evox-coral-dt"
            path="device/google/coral"
            remote="hecker-evox"
-           revision="main" />
+           revision="resurrected-remix-dt" />
 
   <project name="evox-coral-vendor"
            path="vendor/google/coral"
