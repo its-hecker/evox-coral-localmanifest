@@ -6,7 +6,6 @@ set -euo pipefail
 [[ -f vendor/google/coral/camera/tools/prepare_camera.py ]] || { echo "Coral vendor camera payload missing" >&2; exit 1; }
 
 git -C kernel/google/msm-4.14 submodule update --init --recursive
-git -C vendor/google/coral lfs pull
 
 python3 device/google/coral/faceunlock/tools/apply_framework_fixes.py --check
 python3 device/google/coral/faceunlock/tools/apply_framework_fixes.py --apply
