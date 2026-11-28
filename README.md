@@ -41,9 +41,19 @@ bash .repo/local_manifests/build.sh
 
 `keys.sh` takes several minutes and creates private release keys in `vendor/voltage-priv/keys`. Back that folder up privately and never push it to GitHub; later builds must reuse the same keys. Without this step, Soong fails with `depends on undefined module "...certificate.override"`.
 
-The helper prepares the KSU kernel submodule and vendor LFS objects, checks/applies the guarded biometric framework compatibility fix, checks the stock signed GCam payload hashes, and builds `voltage_coral-cp2a-userdebug` with `brunch coral userdebug`.
+The helper prepares the KSU kernel submodule and vendor LFS objects, checks/applies the guarded biometric framework compatibility fix, applies the source-tree build fixes below, checks the stock signed GCam payload hashes, and builds `voltage_coral-cp2a-userdebug` with `brunch coral userdebug`.
 
 For the release-target `user` variant, run `VOLTAGE_BUILD_VARIANT=user bash .repo/local_manifests/build.sh`.
+
+## Source-tree build fixes
+
+`build.sh` runs `apply-source-fixes.py`, which makes three small edits to synced projects outside this manifest. Each edit is idempotent, and the script refuses to touch a file that no longer looks as expected. All three were needed for the successful VoltageOS 17 coral build on 28 Nov 2026.
+
+- `hardware/google/camera/Android.bp`: declare `soong_namespace {}`. Without it the source camera HAL (`android.hardware.camera.provider@2.7-service-google`) shares the global namespace with the prebuilt of the same name in `vendor/google/coral`, and Soong fails with `depends on multiple versions of the same aidl_interface` (camera AIDL V1 against V2-V4).
+- `hardware/google/camera/devices/EmulatedCamera/Android.bp`: import `hardware/google/camera` into its namespace. Once the parent has its own namespace, `libgooglecamerahal_headers`, `lib_profiler` and `libgooglecamerahalutils` are no longer visible there.
+- `build/make/target/product/aosp_product.mk`: remove the sample `apns-conf.xml` `PRODUCT_COPY_FILES` rule. Soong already installs `product/etc/apns-conf.xml`, so Make fails with `overriding commands for target`.
+
+Check without changing anything with `python3 .repo/local_manifests/apply-source-fixes.py --check`. Before a later `repo sync`, restore the edited files with `python3 .repo/local_manifests/apply-source-fixes.py --revert`; `build.sh` re-applies them.
 
 ## Important checks
 

@@ -9,6 +9,8 @@ git -C kernel/google/msm-4.14 submodule update --init --recursive
 
 python3 device/google/coral/faceunlock/tools/apply_framework_fixes.py --check
 python3 device/google/coral/faceunlock/tools/apply_framework_fixes.py --apply
+python3 "$(dirname "${BASH_SOURCE[0]}")/apply-source-fixes.py" --check
+python3 "$(dirname "${BASH_SOURCE[0]}")/apply-source-fixes.py" --apply
 python3 vendor/google/coral/camera/tools/prepare_camera.py --check-hashes
 
 source build/envsetup.sh
