@@ -7,7 +7,6 @@ set -euo pipefail
 
 git -C kernel/google/msm-4.14 submodule update --init --recursive
 git -C vendor/google/coral lfs pull
-python3 .repo/local_manifests/repair-gms-lfs.py
 
 python3 device/google/coral/faceunlock/tools/apply_framework_fixes.py --check
 python3 device/google/coral/faceunlock/tools/apply_framework_fixes.py --apply
@@ -17,5 +16,4 @@ export WITH_GMS=true
 export EVO_BUILD_TYPE=Unofficial
 
 source build/envsetup.sh
-lunch lineage_coral-cp2a-${EVO_BUILD_VARIANT:-userdebug}
-m evolution
+brunch device
