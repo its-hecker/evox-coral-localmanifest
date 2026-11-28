@@ -30,8 +30,16 @@ cd ~/voltage-coral
 repo init -u https://github.com/VoltageOS/manifest -b 17 --git-lfs
 git clone -b voltage https://github.com/its-hecker/evox-coral-localmanifest.git .repo/local_manifests
 repo sync -c --fail-fast --no-clone-bundle --no-tags -j4
+
+# Generate signing keys (first build only; needed for Voltage's *.certificate.override modules)
+cd ~/voltage-coral/vendor/voltage-priv/keys
+./keys.sh
+cd ~/voltage-coral
+
 bash .repo/local_manifests/build.sh
 ```
+
+`keys.sh` takes several minutes and creates private release keys in `vendor/voltage-priv/keys`. Back that folder up privately and never push it to GitHub; later builds must reuse the same keys. Without this step, Soong fails with `depends on undefined module "...certificate.override"`.
 
 The helper prepares the KSU kernel submodule and vendor LFS objects, checks/applies the guarded biometric framework compatibility fix, checks the stock signed GCam payload hashes, and builds `voltage_coral-cp2a-userdebug` with `brunch coral userdebug`.
 
