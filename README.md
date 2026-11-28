@@ -64,18 +64,26 @@ For the release-target `user` variant, run `VOLTAGE_BUILD_VARIANT=user bash .rep
 - The vendor tree retains `.lfsconfig` pointing at the original LFS host. The new GitHub repository does not automatically duplicate those LFS binaries.
 - The repository names still say `evox`; they are only names. Use branch `voltage` of this repo and `voltage-dt` of the device tree.
 
-## ADB debugging and host authorization
+## Boot-hang debugging (ADB at the boot logo)
 
-Use a `userdebug` build for diagnostics and keep Android's normal ADB RSA authorization enabled. On the phone, unlock it and accept the **Allow USB debugging?** prompt for this computer (optionally select **Always allow from this computer**). If no prompt appears, revoke USB debugging authorizations in Developer options, reconnect, and accept the new prompt. Do not disable ADB authentication in a build intended for general use.
+VoltageOS's `init` (`system/core`, `SetSafetyNetProps()`) force-sets `ro.adb.secure=1`, `ro.debuggable=0` and `ro.secure=1` on every build variant except `eng`, after the `build.prop` files load. On `userdebug` and `user` the phone therefore always waits for the on-device **Allow USB debugging?** prompt, which cannot appear while Android is hung at the boot logo (`adb devices` shows `unauthorized`), and a `ro.adb.secure=0` set in the device tree is overwritten. Build the `eng` variant when you need logs from a build that does not boot:
 
-On Windows, once the device is authorized and Android has booted far enough for `adbd`, capture logs with:
-
-```bat
-adb devices
-adb logcat -b all -d > boot.log
+```bash
+VOLTAGE_BUILD_VARIANT=eng bash .repo/local_manifests/build.sh
 ```
 
-`adb logcat -b all -d` waits when the only device is `unauthorized`; it cannot read logs until the host key is accepted. `adb -b all -d` is not valid syntax (`-b` is a `logcat` option). A device listed as `recovery` is in recovery, not the Android system; `adb logcat` may not be available there. For recovery access, use the standard recovery interface and authorized ADB/sideload flow.
+An `eng` image runs adbd without authentication and as root. Use it only on your own test phone, never publish it, and return to `userdebug` (the default) or `user` for normal and release builds.
+
+Once the phone is flashed and `adb devices` lists it as `device`, capture logs from the host:
+
+```bat
+adb kill-server
+adb wait-for-device
+adb logcat -b all -d > boot.log
+adb shell dmesg > dmesg.log
+```
+
+If `adb devices` lists nothing, the hang is before adbd/USB come up: boot recovery and, if the kernel has ramoops enabled, pull `/sys/fs/pstore`. A device listed as `recovery` is in recovery, not Android, and `adb logcat` may not be available there. `-b` is a `logcat` option: `adb logcat -b all -d` is valid, `adb -b all -d` is not.
 
 ## Phone validation after a successful flash
 
