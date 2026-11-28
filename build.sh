@@ -22,4 +22,4 @@ export DERPFEST_BUILD_TYPE="${DERPFEST_BUILD_TYPE:-Community}"
 
 source build/envsetup.sh
 lunch "${TARGET:-lineage_coral-cp2a-userdebug}"
-m "${BUILD_TARGET:-bacon}"
+m "${BUILD_TARGET:-derp}"
