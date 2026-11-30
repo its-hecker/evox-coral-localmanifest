@@ -6,7 +6,11 @@
   <project name="evox-coral-dt"
            path="device/google/coral"
            remote="hecker-evox"
-           revision="main" />
+           revision="crdroid-dt">
+    <!-- crDroid reads maintainer/device info from vendor/crDroidOTA/<device>.json
+         when it writes the OTA JSON of a build. -->
+    <copyfile src="crdroid/coral.json" dest="vendor/crDroidOTA/coral.json" />
+  </project>
 
   <project name="evox-coral-vendor"
            path="vendor/google/coral"
