@@ -32,6 +32,8 @@ The helper prepares the KSU kernel submodule and vendor LFS objects, checks/appl
 
 For the release-target `user` variant, run `RR_BUILD_VARIANT=user bash .repo/local_manifests/build.sh`.
 
+For an engineering (`eng`) build, run `RR_BUILD_VARIANT=eng bash .repo/local_manifests/build.sh`. Engineering builds are for debugging only: adb runs as root and extra debug tools are included.
+
 ## Important checks
 
 - After sync, confirm source projects are populated at `device/google/coral`, `vendor/google/coral` and `kernel/google/msm-4.14`, and that `repo manifest -o - | grep evox-coral` shows `resurrected-remix-dt` as the device tree revision.
