@@ -2,7 +2,7 @@
 set -euo pipefail
 
 [[ -f build/envsetup.sh ]] || { echo "Run this from the Resurrected Remix checkout root" >&2; exit 1; }
-[[ -f device/google/coral/lineage_coral.mk ]] || { echo "Pixel 4 XL tree missing" >&2; exit 1; }
+[[ -f device/google/coral/rr_coral.mk ]] || { echo "Pixel 4 XL tree missing" >&2; exit 1; }
 [[ -f vendor/google/coral/camera/tools/prepare_camera.py ]] || { echo "Coral vendor camera payload missing" >&2; exit 1; }
 
 git -C kernel/google/msm-4.14 submodule update --init --recursive

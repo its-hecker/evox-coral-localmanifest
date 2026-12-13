@@ -49,7 +49,7 @@ echo "-- 3. product wiring"
 grep -q 'rr_coral' device/google/coral/AndroidProducts.mk 2>/dev/null \
   && ok "AndroidProducts.mk lists rr_coral" || bad "AndroidProducts.mk does not mention rr_coral"
 if [ ! -d vendor/lineage ] && [ -d device/google/coral ]; then
-  n="$(grep -rIn --exclude-dir=.git 'vendor/lineage/' device/google/coral 2>/dev/null | grep -vc '^\s*#')"
+  n="$(grep -rIn --exclude-dir=.git 'vendor/lineage/' device/google/coral 2>/dev/null | grep -vcE '^[^:]+:[0-9]+:[[:space:]]*#')"
   if [ "${n:-0}" -gt 0 ]; then
     bad "RR has no vendor/lineage but the device tree references it in ${n} place(s):"
     grep -rIn --exclude-dir=.git 'vendor/lineage/' device/google/coral 2>/dev/null | head -n 15 | sed 's/^/           /'
