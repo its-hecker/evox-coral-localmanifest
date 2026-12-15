@@ -6,12 +6,12 @@
   <project name="evox-coral-dt"
            path="device/google/coral"
            remote="hecker-evox"
-           revision="main" />
+           revision="Evo-flame" />
 
-  <project name="evox-coral-vendor"
-           path="vendor/google/coral"
+  <project name="infinityx_cnb_vendor_google_flame"
+           path="vendor/google/flame"
            remote="hecker-evox"
-           revision="main" />
+           revision="Evo-flame" />
 
   <project name="evox-coral-kernel"
            path="kernel/google/msm-4.14"
